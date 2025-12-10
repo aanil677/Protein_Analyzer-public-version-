@@ -1,0 +1,5 @@
+Serine_Protease;SER,HIS,ASP
+Aminopeptidase;LYS,ASP,ASP,ASP,GLU
+Zinc_Fingers;CYS,HIS,HIS
+Enclase_Superfamily;LYS,ASP,GLU,GLU,HIS
+RNA_G_Quadruplex;G,G,G,G

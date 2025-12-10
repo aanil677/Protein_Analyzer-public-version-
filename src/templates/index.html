@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Protein-Lipid Binding Analyzer</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/ngl@2.0.0-dev.39/dist/ngl.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, rgba(240,190,200,0.2), rgba(185,200,210,0.3));
+    }
+
+    header {
+      background: linear-gradient(to right, #b9c8d2, #f0bec8);
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    header .icon {
+      background-color: rgba(255,255,255,0.9);
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+    }
+
+    header h1 { margin: 0; font-size: 1.4rem; color: #333; }
+    header p { margin: 0; font-size: 0.8rem; color: #555; }
+
+    .container { max-width: 1400px; margin: 20px auto; padding: 0 20px; display: grid; gap: 20px; }
+    .top-row { grid-template-columns: repeat(2, 1fr); }
+    .bottom-row { display: grid; grid-template-columns: 1fr 3fr; gap: 20px; }
+
+    .panel {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      padding: 15px;
+    }
+
+    /* Figma-style upload box */
+    .upload-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      border: 2px dashed #b9c8d2;
+      border-radius: 16px;
+      cursor: pointer;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255,255,255,0.7), rgba(240,190,200,0.05));
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: all 0.2s ease-in-out;
+    }
+
+    .upload-box:hover {
+      background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(240,190,200,0.1));
+      border-color: #f0bec8;
+      transform: scale(1.02);
+    }
+
+    .upload-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .upload-icon {
+      font-size: 2.5rem;
+    }
+
+    .upload-text {
+      font-style: italic;
+      color: #7f8c8d;
+      font-weight: 500;
+    }
+
+    .small-placeholder { font-style: italic; color: #7f8c8d; margin-top: 5px; }
+
+    #viewport { width: 100%; height: 600px; border-radius: 8px; border: 1px solid #ccc; margin-bottom: 10px; }
+    #results { background-color: #f7f7f7; border-radius: 8px; padding: 10px; max-height: 250px; overflow-y: auto; }
+
+    .lipid-placeholder {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 620px;
+      color: #7f8c8d;
+      font-style: italic;
+      text-align: center;
+    }
+
+    @media (max-width: 1024px) {
+      .top-row, .bottom-row { grid-template-columns: 1fr; }
+      .lipid-placeholder { height: auto; }
+      #viewport { height: 400px; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="icon">🔬</div>
+  <div>
+    <h1>Protein-Lipid Binding Analyzer</h1>
+    <p>McShan Lab</p>
+  </div>
+</header>
+
+<div class="container top-row">
+  <div class="panel upload-panel">
+    <h2>PDB Upload</h2>
+    <label class="upload-box" for="pdbfile">
+      <div class="upload-content">
+        <span class="upload-icon">📁</span>
+        <span class="upload-text">Click or drag file to upload</span>
+      </div>
+      <input type="file" id="pdbfile" accept=".pdb" hidden>
+    </label>
+  </div>
+
+  <div class="panel upload-panel">
+    <h2>Smile File Upload</h2>
+    <label class="upload-box" for="smilefile">
+      <div class="upload-content">
+        <span class="upload-icon">📁</span>
+        <span class="upload-text">Click or drag file to upload</span>
+      </div>
+      <input type="file" id="smilefile" accept=".smi,.mol" hidden>
+    </label>
+    <p class="small-placeholder">Functionality coming soon...</p>
+  </div>
+</div>
+
+<div class="container bottom-row">
+  <div class="lipid-placeholder">
+    <h2>Lipid Classes</h2>
+    <p>Functionality coming soon...</p>
+  </div>
+
+  <div>
+    <div class="panel">
+      <h2>Protein Visualization</h2>
+      <div id="viewport"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Motif Results</h2>
+      <div id="results"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/static/script.js"></script>
+<script>
+  const pdbInput = document.getElementById("pdbfile");
+  pdbInput.addEventListener("change", () => {
+    document.getElementById("uploadBtn")?.click();
+  });
+
+  const smileInput = document.getElementById("smilefile");
+  smileInput.addEventListener("change", () => {
+    alert("Smile file upload is not yet implemented.");
+  });
+</script>
+</body>
+</html>
+
