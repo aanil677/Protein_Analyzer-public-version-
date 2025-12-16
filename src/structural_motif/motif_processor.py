@@ -3,7 +3,6 @@
 from .pdb_utils import distance, residue_ca, get_chain_residues, residue_name, vector, angle_between_vectors, parse_pdb
 from .motif_loader import parse_template_pdb
 
-# Testing-friendly tolerances
 DISTANCE_TOLERANCE = 5.0  # Å
 ANGLE_TOLERANCE = 30.0    # degrees
 
@@ -43,7 +42,6 @@ def sequence_matches(residues, template_seq):
 
 def geometry_matches(segment, template_residues, distance_tolerance=DISTANCE_TOLERANCE, angle_tolerance=ANGLE_TOLERANCE):
     
-    # Check distances
     for i in range(len(segment)):
         for j in range(i + 1, len(segment)):
             dist_seg = distance(residue_ca(segment[i]), residue_ca(segment[j]))

@@ -1,3 +1,4 @@
+
 const stage = new NGL.Stage("viewport");
 window.addEventListener("resize", () => stage.handleResize());
 
@@ -47,36 +48,7 @@ document.getElementById("pdbfile").addEventListener("change", async (event) => {
   buildCheckboxes(data);
 });
 
-/*
-function buildCheckboxes(data) {
-  const resultsDiv = document.getElementById("results");
-  resultsDiv.innerHTML = "";
 
-  Object.entries(data).forEach(([motifName, info], idx) => {
-    const positions = info.positions || [];
-    if (!positions.length) return;
-
-    const row = document.createElement("div");
-    row.className = "motif-row";
-
-    const cb = document.createElement("input");
-    cb.type = "checkbox";
-    cb.dataset.matches = JSON.stringify(positions);
-    cb.dataset.color = colors[idx % colors.length]; // assign lab colors cyclically
-    cb.onchange = toggleHighlight;
-
-    const label = document.createElement("label");
-    //label.textContent = ` ${motifName} (${info.count} hits)`;
-    label.textContent = `${motifName.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())} (${info.count} hits)`;
-
-    label.style.marginLeft = "6px";
-   
-
-    row.appendChild(cb);
-    row.appendChild(label);
-    resultsDiv.appendChild(row);
-  });
-*/
 function buildCheckboxes(data) {
   const resultsDiv = document.getElementById("results");
   resultsDiv.innerHTML = "";
