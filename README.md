@@ -2,7 +2,7 @@
 
 An interactive tool for visualizing proteins and detecting structural motifs, built for the McShan Lab. Users can upload PDB files, explore proteins in 3D, and identify motifs like Serine Proteases, Aminopeptidases, and Zinc Fingers.
 
-⚠️ Work in Progress: The motif detection algorithm is functional but not fully optimized. There may be false negatives (some motifs might not be detected), and we are actively working on more accurate scanning. Some features (like SMILE file analysis and lipid classification) are currently placeholders.
+⚠️ Work in Progress (12/10/2025): The motif detection algorithm is functional but not fully optimized. There may be false negatives (some motifs might not be detected), and we are actively working on more accurate scanning. Some features (like SMILE file analysis and lipid classification) are currently placeholders.
 ---
 ## Features
 
