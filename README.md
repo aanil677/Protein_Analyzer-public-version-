@@ -16,7 +16,6 @@ An interactive tool for visualizing proteins and detecting structural motifs, bu
 
 - **Frontend:** HTML, CSS, JavaScript  
 - **Backend:** Python, Flask  
-- **Database:** MongoDB  
 - **Libraries/Tools:** python-dotenv, pandas  
 
 
