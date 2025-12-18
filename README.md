@@ -49,3 +49,43 @@ cd protein-analyzer
 - `motif_processor.py` - Inverted Index algortithm
 - `pdb_utils.py` - Helper class for geometrict calculations
 - `motif_loader` - Extracts information from template PDBs for motif template
+
+## Functions
+
+### `motif_loader.py`
+
+* `load_motifs(...)`: Loads all motif template PDB files and returns a mapping of motif names to file paths.
+* `parse_template_pdb(file_path)`: Parses a motif template PDB into residue names and CA coordinates.
+
+---
+
+### `pdb_utils.py`
+
+* `parse_pdb(pdb_text)`: Converts raw PDB text into a structured chain → residue representation.
+* `get_chain_residues(pdb_structure, chain_id)`: Returns all residues for a given chain.
+* `residue_name(residue)`: Returns the three-letter residue name.
+* `residue_ca(residue)`: Returns CA atom coordinates for a residue.
+* `distance(coord1, coord2)`: Computes Euclidean distance between two 3D points.
+* `vector(a, b)`: Computes a vector from point `a` to point `b`.
+* `angle_between_vectors(v1, v2)`: Computes the angle (degrees) between two vectors.
+
+---
+
+### `motif_processor.py`
+
+* `process_pdb_file(pdb_text, motifs)`: Scans a PDB structure for sequence- and geometry-matching motifs.
+* `sequence_matches(residues, template_seq)`: Checks if a residue segment matches a motif sequence.
+* `geometry_matches(segment, template_residues, ...)`: Validates geometric similarity using distances and angles.
+
+---
+
+### `upload_pdb.py`
+
+* `PDBUploadService`: Service wrapper for validating uploads and running motif detection.
+* `handle_upload(file)`: Reads an uploaded PDB file and returns motif match results.
+
+---
+
+### `main.py`
+
+* Initializes the Flask app, loads motifs at startup, and exposes upload and index routes.
