@@ -1,4 +1,3 @@
-
 const stage = new NGL.Stage("viewport");
 window.addEventListener("resize", () => stage.handleResize());
 
@@ -14,10 +13,9 @@ const colors = [
   "#e1c7b9",
 ];
 
-
 const activeReps = new Map();
 
-// Auto-upload when user selects a PDB file
+// ---------- PDB UPLOAD ----------
 document.getElementById("pdbfile").addEventListener("change", async (event) => {
   const fileInput = event.target;
   if (!fileInput.files.length) return alert("Upload a PDB file first.");
@@ -48,6 +46,28 @@ document.getElementById("pdbfile").addEventListener("change", async (event) => {
   buildCheckboxes(data);
 });
 
+// ---------- SMILES UPLOAD ----------
+document.getElementById("smilefile").addEventListener("change", async (event) => {
+  const fileInput = event.target;
+  if (!fileInput.files.length) return alert("Upload a SMILES file first.");
+  const file = fileInput.files[0];
+
+  const form = new FormData();
+  form.append("smiles", file);
+
+  try {
+    const res = await fetch("/upload_smiles", {
+      method: "POST",
+      body: form
+    });
+    const data = await res.json();
+    console.log("Server response:", data);
+    alert(`Uploaded ${data.num_smiles} SMILES! Check terminal for details.`);
+  } catch (err) {
+    console.error("Upload failed:", err);
+    alert("Upload failed, see console for details.");
+  }
+});
 
 function buildCheckboxes(data) {
   const resultsDiv = document.getElementById("results");
@@ -138,7 +158,6 @@ function buildCheckboxes(data) {
   resultsDiv.appendChild(document.createElement("br"));
   resultsDiv.appendChild(clearBtn);
 }
-
 
 function toggleHighlight(e) {
   if (!proteinComponent) return;
