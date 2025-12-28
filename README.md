@@ -85,14 +85,13 @@ cd protein-analyzer
 * `handle_upload(file)`: Reads an uploaded PDB file and returns motif match results.
 
 ---
+
 ### `upload_smiles.py`
-* 'SMILESUploadService' : Service wrapper for validating and processing uploaded SMILES files.
-* 'handle_upload(file)': Validates that a SMILES file is provided and not empty, 
+
+* `SMILESUploadService` : Service wrapper for validating and processing uploaded SMILES files.
+* `handle_upload(file)`: Validates that a SMILES file is provided and not empty, 
 reads and decodes the file contents, parses non-empty lines as individual SMILES entries, logs uploaded SMILES strings and entry count and finally returns a status object containing upload confirmation and number of SMILES parsed
 ---
-
-
-
 
 ### `main.py`
 
